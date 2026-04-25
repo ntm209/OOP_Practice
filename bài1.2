@@ -1,0 +1,86 @@
+#include <iostream>
+#include <cmath>
+#include <iomanip> // Thư viện để định dạng số thập phân
+
+using namespace std;
+
+// --- Định nghĩa lớp Point ---
+class Point {
+private:
+    int x, y;
+
+public:
+    // Hàm xây dựng mặc định: x = 0, y = 1
+    Point() {
+        x = 0;
+        y = 1;
+    }
+
+    // Hàm xây dựng có 2 tham số
+    Point(int x, int y) {
+        this->x = x;
+        this->y = y;
+    }
+
+    // Nhập tọa độ từ bàn phím dạng: x y
+    void read() {
+        cin >> x >> y;
+    }
+
+    // Hiển thị tọa độ dạng (x, y)
+    void print() {
+        cout << "(" << x << ", " << y << ")" << endl;
+    }
+
+    // Dời điểm đi một khoảng (dx, dy)
+    void move(int dx, int dy) {
+        x += dx;
+        y += dy;
+    }
+
+    // Lấy giá trị hoành độ
+    int getX() {
+        return x;
+    }
+
+    // Lấy giá trị tung độ
+    int getY() {
+        return y;
+    }
+
+    // Tính khoảng cách từ điểm hiện tại đến gốc tọa độ O(0, 0)
+    double distance() {
+        return sqrt(pow(x, 2) + pow(y, 2));
+    }
+
+    // Tính khoảng cách từ điểm hiện tại đến điểm P
+    double distance(Point P) {
+        return sqrt(pow(x - P.x, 2) + pow(y - P.y, 2));
+    }
+};
+
+// --- Hàm main (Đóng vai trò lớp PointTest) ---
+int main() {
+    // 1. Tạo ra điểm A tọa độ (3, 4). Hiển thị tọa độ điểm A.
+    Point A(3, 4);
+    A.print();
+
+    // 2. Tạo ra điểm B với giá trị nhập từ bàn phím. Hiển thị tọa độ điểm B.
+    // Lưu ý: Khi chạy, bạn gõ ví dụ 10 20 rồi nhấn Enter
+    Point B;
+    B.read();
+    B.print();
+
+    // 3. Tạo ra điểm C đối xứng với điểm B qua gốc tọa độ. Hiển thị tọa độ điểm C.
+    // Đối xứng qua O(0,0) thì C(-x, -y)
+    Point C(-B.getX(), -B.getY());
+    C.print();
+
+    // 4. Hiển thị khoảng cách từ điểm B đến gốc tọa độ O.
+    cout << B.distance() << endl;
+
+    // 5. Hiển thị khoảng cách từ điểm A đến điểm B.
+    cout << A.distance(B) << endl;
+
+    return 0;
+}
