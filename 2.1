@@ -1,0 +1,104 @@
+#include <iostream>
+#include <cmath>
+#include <iomanip>
+using namespace std;
+class LineSegment{
+private:
+   int x,y;
+public:
+   Point(){
+   x=0;
+   y=1;
+}
+   Point(int x,int y){
+    this x = x;
+    this y = y;
+}
+   void read(){
+    cin << x<<y<< ;
+}
+   void print(){
+    cout <<"("<< x ","<<y<<")" << endl;
+
+}
+   void move(int dx, int dy) {
+    x += dx;
+    y += dy;
+}
+   int getX() {
+    return x;
+}
+   int getY(){
+    return y;
+   }
+   double distance() {
+        return sqrt(pow(x,2) + pow(y,2)); //pow là lũy thừa,sqrt là căn bậc hai
+    }
+    double distance(const Point& P) const {
+        return sqrt(pow(x - P.x, 2) + pow(y - P.y, 2));
+    }
+};    
+class LineSegment {
+private:
+    point d1;
+    point d2;
+public:
+    LineSegment() : d1(8,5),d2(1,0){     
+    }
+    LineSegment(Point d1, Point
+d2): d1(p1), d2(p2) {}
+    LineSegment(int x1,int y1,int x2,int y2) : d1(x1,y1), d2(x2,y2){}
+    LineSegment(const LineSegment& S) : d1(S.d1), d2(S.d2) {
+    }
+    // Nhập tọa độ đoạn thẳng
+    void read() {
+        int x1, y1, x2, y2;
+        cin >> x1 >> y1 >> x2 >> y2;
+        d1 = Point(x1, y1);
+        d2 = Point(x2, y2);
+    }
+    // Hiển thị thông tin của đoạn thẳng theo mẫu: [(x1, y1); (x2, y2)]
+    void print() {
+        cout << "[(" << d1.getX() << ", " << d1.getY() << "); (" 
+             << d2.getX() << ", " << d2.getY() << ")]";
+    }
+    // Tịnh tiến đoạn thẳng đi một độ dời (dx, dy)
+    void move(int dx, int dy) {
+        d1.move(dx, dy);
+        d2.move(dx, dy);
+    }
+    // Tính độ dài đoạn thẳng
+    double length() {
+        return d1.distance(d2);
+    }
+    // Tính góc của đoạn thẳng so với trục hoành
+    int angle() {
+        double dx = d2.getX() - d1.getX();
+        double dy = d2.getY() - d1.getY();
+        
+        // Sử dụng math.atan2(y, x) để tính góc bằng radian
+        double angle_rad = atan2(dy, dx);
+        
+        // Chuyển từ Radian sang Độ
+        const double PI = acos(-1.0);
+        double angle_deg = angle_rad * 180.0 / PI;
+        
+        // Làm tròn tới số nguyên gần nhất
+        int result = round(angle_deg);
+        
+        // Đưa góc về khoảng [0, 359]
+        result = result % 360;
+        if (result < 0) {
+            result += 360;
+        }
+        
+        return result;
+    }
+};
+ 
+
+
+
+
+
+
